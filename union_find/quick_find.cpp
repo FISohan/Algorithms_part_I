@@ -5,6 +5,11 @@ class QuickFind {
    private:
     int n;
     int* id;
+    int root(int i){
+        while(id[i] != i){
+            i = id[i]; 
+        }
+    }
     public:
      QuickFind(int N) {
         n = N;
@@ -13,15 +18,13 @@ class QuickFind {
             id[i] = i;
         }
     }
-     void connect(int p,int q){
-        int pId = id[p];
-        int qId = id[q];
-        for(int i = 0; i < n; i++){
-            if(id[i] == pId){
-                id[i] = qId;
-            }
-        }
+ 
+    void quickUnion(int p, int q){
+        int pRoot = root(p);
+        int qRoot = root(q);
+        id[pRoot] = qRoot;
     }
+    
     bool isConnected(int p,int q){
         return id[p] == id[q];
     }

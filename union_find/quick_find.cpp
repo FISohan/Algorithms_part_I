@@ -7,8 +7,10 @@ class QuickFind {
     int* id;
     int root(int i){
         while(id[i] != i){
+            id[i] = id[id[i]];
             i = id[i]; 
         }
+        return i;
     }
     public:
      QuickFind(int N) {
@@ -26,14 +28,14 @@ class QuickFind {
     }
     
     bool isConnected(int p,int q){
-        return id[p] == id[q];
+        return root(p) == root(q);
     }
 };
 
 int main(){
     QuickFind uf(10);
-    uf.connect(4,3);
-
-    cout << uf.isConnected(4,2) << endl;
+    uf.quickUnion(4,3);
+    uf.quickUnion(3,8);
+    cout << uf.isConnected(4,7) << endl;
     return 0;
 }
